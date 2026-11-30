@@ -88,11 +88,11 @@
                     <span class="text-[9px] bg-indigo-800 px-1.5 py-0.5 rounded text-yellow-300 font-bold">v0.79</span>
                 </div>
                 
-                <!-- 우측 상단 버튼들 (설명서 버튼 제거) -->
+                <!-- 우측 상단 버튼들 (백업 버튼 우측 여백 mr-2.5 = 10px 적용) -->
                 <div class="flex items-center gap-1 shrink-0">
                     <button onclick="openAnnualLeaveModal()" class="px-1.5 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[9.5px] font-bold shadow-sm whitespace-nowrap">연차/보상</button>
                     <button onclick="openRateModal()" class="px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">단가설정</button>
-                    <button onclick="openBackupModal()" class="px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">백업</button>
+                    <button onclick="openBackupModal()" class="mr-2.5 px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">백업</button>
                 </div>
             </div>
 
@@ -260,7 +260,8 @@
                 <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 space-y-1">
                     <span class="font-bold text-amber-900 block mb-0.5">v0.79 업데이트 주요 사항</span>
                     <p>• 상단 헤더에서 설명서 버튼을 제거하고 삼선 메뉴 내 통합 설명서로 일원화</p>
-                    <p>• 출장 통계 현황 순서를 ① 당월 상세 내역 → ② 월별 요약 → ③ 연간 총 출장일수 및 출장수당 → ④ 출장 항목별 연간 총액 및 월 평균 현황으로 개편</p>
+                    <p>• 백업 버튼 오른쪽 여백(10px) 확보</p>
+                    <p>• 출장 통계 현황 상단 당월(11월) 상세 내역 표시 및 월별 요약 클릭 시 아래 별도 상세 내역 표시</p>
                     <p>• 달력 출장비 표기를 천 원 단위 반올림 정수(예: 16,000원 → 16, 8,000원 → 8, 56,900원 → 57)로 개선</p>
                     <p>• 11월 달력 화면에서도 12월 5일 토요일 칸에 주간 누적 근무시간이 보이도록 반영</p>
                 </div>
@@ -614,7 +615,7 @@
         </div>
     </div>
 
-    <!-- 통계 조회 모달 (순서: 1.당월 상세 내역 → 2.월별 요약 → 3.연간 총 출장일수 및 출장수당 → 4.출장 항목별 연간 총액 및 월 평균 현황) -->
+    <!-- 통계 조회 모달 (1.당월 상세 → 2.월별 요약 → [클릭 시 아래 별도 상세] → 3.연간 총 출장일수 및 출장수당 → 4.출장 항목별 연간 총액 및 월 평균 현황) -->
     <div id="statsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-md rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
             <div class="p-3 border-b flex justify-between items-center bg-indigo-700 text-white">
@@ -627,23 +628,34 @@
                     <select id="statsYearSelect" onchange="renderStats()" class="p-1.5 border rounded bg-white font-bold text-indigo-700 outline-none"></select>
                 </div>
 
-                <!-- 1. 당월 상세 내역 -->
-                <div id="monthDetailBox" class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+                <!-- 1. 당월 상세 내역 (상단 기본 표시) -->
+                <div id="currentMonthDetailBox" class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
                     <div class="flex justify-between items-center border-b pb-1 font-bold text-xs text-indigo-900">
-                        <span id="detailMonthTitle">11월 출장 세부 내역</span>
-                        <span class="text-[10px] text-slate-400 font-normal">항목별 합계</span>
+                        <span id="currentMonthDetailTitle">11월 출장 상세 내역</span>
+                        <span class="text-[10px] text-slate-400 font-normal">당월 항목별 합계</span>
                     </div>
-                    <div id="detailBreakdownList" class="grid grid-cols-1 gap-1 text-xs"></div>
+                    <div id="currentMonthBreakdownList" class="grid grid-cols-1 gap-1 text-xs"></div>
                 </div>
 
-                <!-- 2. 월별 요약 -->
-                <div>
-                    <h4 class="font-bold text-xs text-slate-700 mb-1.5"><i class="fa-solid fa-calendar-days mr-1 text-indigo-600"></i>월별 요약 (클릭 시 세부 내역)</h4>
-                    <div class="border rounded-lg overflow-hidden divide-y divide-slate-100 text-xs">
-                        <div class="grid grid-cols-3 bg-slate-100 p-2 font-bold text-slate-600 text-center">
-                            <span>월</span><span>출장 횟수</span><span>출장 수당</span>
+                <!-- 2. 월별 요약 및 클릭 시 아래 별도 상세 내역 -->
+                <div class="space-y-2">
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-700 mb-1.5"><i class="fa-solid fa-calendar-days mr-1 text-indigo-600"></i>월별 요약 (클릭 시 아래에 세부 내역 표시)</h4>
+                        <div class="border rounded-lg overflow-hidden divide-y divide-slate-100 text-xs">
+                            <div class="grid grid-cols-3 bg-slate-100 p-2 font-bold text-slate-600 text-center">
+                                <span>월</span><span>출장 횟수</span><span>출장 수당</span>
+                            </div>
+                            <div id="monthlyStatsList" class="divide-y divide-slate-100"></div>
                         </div>
-                        <div id="monthlyStatsList" class="divide-y divide-slate-100"></div>
+                    </div>
+
+                    <!-- 월별 요약 클릭 시 그 아래에 나타나는 별도 상세 내역 -->
+                    <div id="monthDetailBox" class="hidden bg-indigo-50/60 p-3 rounded-lg border border-indigo-200 space-y-2">
+                        <div class="flex justify-between items-center border-b border-indigo-200 pb-1 font-bold text-xs text-indigo-900">
+                            <span id="detailMonthTitle">선택 월 출장 세부 내역</span>
+                            <span class="text-[10px] text-indigo-500 font-normal">선택 월 항목별 합계</span>
+                        </div>
+                        <div id="detailBreakdownList" class="grid grid-cols-1 gap-1 text-xs"></div>
                     </div>
                 </div>
 
@@ -1979,11 +1991,29 @@
                 if (y === currentDate.getFullYear()) opt.selected = true;
                 sel.appendChild(opt);
             }
+            document.getElementById('monthDetailBox').classList.add('hidden');
             renderStats();
-            showMonthDetail(currentDate.getMonth() + 1);
             document.getElementById('statsModal').classList.remove('hidden'); document.getElementById('statsModal').classList.add('flex');
         }
         function closeStatsModal() { document.getElementById('statsModal').classList.add('hidden'); document.getElementById('statsModal').classList.remove('flex'); }
+
+        function renderCurrentMonthDetail(monthNum) {
+            document.getElementById('currentMonthDetailTitle').innerText = `${activeStatsYear}년 ${monthNum}월 상세`;
+            const list = document.getElementById('currentMonthBreakdownList');
+            list.innerHTML = '';
+            const mD = monthlyRawData[monthNum];
+            if (!mD || mD.days === 0) {
+                list.innerHTML = `<div class="text-center text-slate-400 py-2 text-xs">기록 없음</div>`;
+            } else {
+                Object.keys(mD.types).forEach(t => {
+                    const info = mD.types[t];
+                    const row = document.createElement('div');
+                    row.className = 'flex justify-between items-center p-1.5 bg-white rounded border';
+                    row.innerHTML = `<span class="font-bold text-indigo-800">${t} (${info.days}일)</span><span class="font-semibold">${info.amount.toLocaleString()}원</span>`;
+                    list.appendChild(row);
+                });
+            }
+        }
 
         function renderStats() {
             activeStatsYear = parseInt(document.getElementById('statsYearSelect').value);
@@ -2006,6 +2036,9 @@
                     }
                 }
             });
+
+            const currentMonthNum = currentDate.getMonth() + 1;
+            renderCurrentMonthDetail(currentMonthNum);
 
             document.getElementById('annualDays').innerText = `${annualDays} 일`;
             document.getElementById('annualAmount').innerText = annualAmount.toLocaleString() + ' 원';
@@ -2042,7 +2075,7 @@
                 Object.keys(mD.types).forEach(t => {
                     const info = mD.types[t];
                     const row = document.createElement('div');
-                    row.className = 'flex justify-between items-center p-1 bg-white rounded border mb-1';
+                    row.className = 'flex justify-between items-center p-1.5 bg-white rounded border mb-1';
                     row.innerHTML = `<span class="font-bold text-indigo-800">${t} (${info.days}일)</span><span class="font-semibold">${info.amount.toLocaleString()}원</span>`;
                     list.appendChild(row);
                 });
