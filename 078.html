@@ -88,11 +88,11 @@
                     <span class="text-[9px] bg-indigo-800 px-1.5 py-0.5 rounded text-yellow-300 font-bold">v0.79</span>
                 </div>
                 
-                <!-- 우측 상단 버튼들 (백업 버튼 우측 여백 mr-2.5 = 10px 적용) -->
+                <!-- 우측 상단 버튼들 -->
                 <div class="flex items-center gap-1 shrink-0">
                     <button onclick="openAnnualLeaveModal()" class="px-1.5 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[9.5px] font-bold shadow-sm whitespace-nowrap">연차/보상</button>
                     <button onclick="openRateModal()" class="px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">단가설정</button>
-                    <button onclick="openBackupModal()" class="mr-2.5 px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">백업</button>
+                    <button onclick="openBackupModal()" class="px-1.5 py-0.5 bg-indigo-800 hover:bg-indigo-900 text-indigo-100 rounded text-[9.5px] font-semibold whitespace-nowrap">백업</button>
                 </div>
             </div>
 
@@ -260,7 +260,6 @@
                 <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-200 space-y-1">
                     <span class="font-bold text-amber-900 block mb-0.5">v0.79 업데이트 주요 사항</span>
                     <p>• 상단 헤더에서 설명서 버튼을 제거하고 삼선 메뉴 내 통합 설명서로 일원화</p>
-                    <p>• 백업 버튼 오른쪽 여백(10px) 확보</p>
                     <p>• 출장 통계 현황 상단 당월(11월) 상세 내역 표시 및 월별 요약 클릭 시 아래 별도 상세 내역 표시</p>
                     <p>• 달력 출장비 표기를 천 원 단위 반올림 정수(예: 16,000원 → 16, 8,000원 → 8, 56,900원 → 57)로 개선</p>
                     <p>• 11월 달력 화면에서도 12월 5일 토요일 칸에 주간 누적 근무시간이 보이도록 반영</p>
@@ -2070,7 +2069,7 @@
             const list = document.getElementById('detailBreakdownList');
             list.innerHTML = '';
             const mD = monthlyRawData[month];
-            if (!mD || mD.days === 0) list.innerHTML = `<div class="text-center text-slate-400 py-2 text-xs">기록 없음</div>`;
+            if (mD.days === 0) list.innerHTML = `<div class="text-center text-slate-400 py-2 text-xs">기록 없음</div>`;
             else {
                 Object.keys(mD.types).forEach(t => {
                     const info = mD.types[t];
